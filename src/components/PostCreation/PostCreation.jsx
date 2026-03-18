@@ -17,6 +17,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LuLoaderCircle } from 'react-icons/lu';
 import { toast } from "react-toastify";
 import useProfileData from './../../hooks/useProfileData/useProfileData';
+const PLACEHOLDER_IMAGE = "https://avatars.githubusercontent.com/u/86160567?s=200&v=4";
 export default function PostCreation() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
  const [isUploaded, setIsUploaded] = useState(false);
@@ -66,17 +67,17 @@ function createPost(){
 const { mutate, data, isPending } = useMutation({
   mutationFn: createPost,
   onSuccess: () => {
-    toast.success("Post created successfully👍", {
-      closeOnClick: true,
-      autoClose: 2000,
-    });
-    query.invalidateQueries({queryKey:[ "getAllPosts"]});
-    query.invalidateQueries({ queryKey: ["getUserPosts"] });
-    textInput.current.value = "";
-    setIsUploaded(false);
-    if (imageInput.current) imageInput.current.value = "";
-    onOpenChange(false);
-  },
+  toast.success("Post created successfully👍", {
+    closeOnClick: true,
+    autoClose: 2000,
+  });
+  query.invalidateQueries({ queryKey: ["getAllPosts"] });
+  query.invalidateQueries({ queryKey: ["getUserPosts"] });
+  textInput.current.value = "";
+  setIsUploaded(false);
+  if (imageInput.current) imageInput.current.value = "";
+  onOpenChange(false);
+},
   onError: () => {
     toast.error("Can't edit post now..", {
       closeOnClick: true,
