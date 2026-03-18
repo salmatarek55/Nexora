@@ -18,8 +18,8 @@ import { useEffect, useState } from "react";
 
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
-import NavbarLogo from "../NavBarLogo/NavbarLogo";
 import useProfileData from "../../hooks/useProfileData/useProfileData";
+import NavbarLogo from './../NavbarLogo/NavbarLogo';
 
 
 
