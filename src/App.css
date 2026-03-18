@@ -1,0 +1,14 @@
+
+html, body, #root {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  background-color: #ebe8f4;
+  /* background: linear-gradient(135deg, #1e0a3c, #0e0726, #1d164d); */
+}
+
+* {
+  box-sizing: border-box;
+}
+
